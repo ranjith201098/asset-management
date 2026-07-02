@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-6.offset-md-3
+      .card
+        .card-header
+          h3= title
+        .card-body
+          form(method='POST')
+            .mb-3
+              label.form-label First Name
+              input.form-control(type='text', name='firstName', value=employee.firstName, required)
+            .mb-3
+              label.form-label Last Name
+              input.form-control(type='text', name='lastName', value=employee.lastName, required)
+            .mb-3
+              label.form-label Email
+              input.form-control(type='email', name='email', value=employee.email, required)
+            .mb-3
+              label.form-label Branch
+              input.form-control(type='text', name='branch', value=employee.branch, required)
+            .mb-3.form-check
+              input.form-check-input(type='checkbox', name='isActive', checked=employee.id ? employee.isActive : true)
+              label.form-check-label Active Employee
+            .d-grid
+              button.btn.btn-primary(type='submit') Save
+              a.btn.btn-secondary.mt-2(href='/employees') Cancel

@@ -1,0 +1,62 @@
+extends layout
+
+block content
+  h1= title
+  p Bird's eye view of assets currently in stock.
+
+  .row.mb-4
+    .col-md-12
+      .card
+        .card-header
+          h5 Stock Summary by Branch
+        .card-body
+          if summary && summary.length > 0
+            table.table.table-bordered
+              thead
+                tr
+                  th Branch
+                  th Total Assets in Stock
+                  th Total Value
+              tbody
+                - var totalAssets = 0;
+                - var totalValue = 0;
+                each row in summary
+                  - totalAssets += parseInt(row.dataValues.totalCount);
+                  - totalValue += parseFloat(row.dataValues.totalValue);
+                  tr
+                    td= row.branch
+                    td= row.dataValues.totalCount
+                    td $#{parseFloat(row.dataValues.totalValue).toFixed(2)}
+              tfoot
+                tr.table-secondary
+                  th <strong>Grand Total</strong>
+                  th <strong>#{totalAssets}</strong>
+                  th <strong>$#{totalValue.toFixed(2)}</strong>
+          else
+            p No assets in stock.
+
+  .card
+    .card-header
+      h5 Detailed Stock View
+    .card-body
+      table.table.table-striped.datatable
+        thead
+          tr
+            th ID
+            th Category
+            th Make & Model
+            th Serial Number
+            th Branch
+            th Price
+            th Action
+        tbody
+          each asset in assets
+            tr
+              td= asset.uniqueId
+              td= asset.category ? asset.category.name : 'N/A'
+              td= asset.make + ' ' + asset.model
+              td= asset.serialNumber
+              td= asset.branch
+              td $#{parseFloat(asset.purchasePrice).toFixed(2)}
+              td
+                a.btn.btn-sm.btn-primary(href='/assets/issue/' + asset.id) Issue

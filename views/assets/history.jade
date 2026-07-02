@@ -1,0 +1,61 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 Asset History: #{asset.make} #{asset.model}
+    a.btn.btn-secondary(href='/assets') Back to Assets
+
+  .row
+    .col-md-4
+      .card.mb-4
+        .card-header
+          h5 Asset Details
+        .card-body
+          p <strong>Unique ID:</strong> #{asset.uniqueId}
+          p <strong>Serial Number:</strong> #{asset.serialNumber}
+          p <strong>Category:</strong> #{asset.category ? asset.category.name : 'N/A'}
+          p <strong>Branch:</strong> #{asset.branch}
+          p <strong>Purchase Price:</strong> $#{asset.purchasePrice}
+          p <strong>Purchase Date:</strong> #{asset.purchaseDate}
+          p <strong>Current Status:</strong> 
+            if asset.status === 'In Stock'
+              span.badge.bg-success In Stock
+            else if asset.status === 'Issued'
+              span.badge.bg-warning Issued
+            else if asset.status === 'Scrapped'
+              span.badge.bg-danger Scrapped
+
+    .col-md-8
+      .card
+        .card-header
+          h5 Lifecycle Timeline
+        .card-body
+          if asset.history && asset.history.length > 0
+            table.table.table-striped
+              thead
+                tr
+                  th Date
+                  th Action
+                  th Employee
+                  th Reason/Notes
+              tbody
+                each entry in asset.history
+                  tr
+                    td= new Date(entry.createdAt).toLocaleString()
+                    td
+                      if entry.action === 'Purchased'
+                        span.badge.bg-info Purchased
+                      else if entry.action === 'Issued'
+                        span.badge.bg-warning Issued
+                      else if entry.action === 'Returned'
+                        span.badge.bg-success Returned
+                      else if entry.action === 'Scrapped'
+                        span.badge.bg-danger Scrapped
+                    td= entry.Employee ? entry.Employee.firstName + ' ' + entry.Employee.lastName : '-'
+                    td
+                      if entry.reason
+                        strong= entry.reason
+                        br
+                      | #{entry.notes || '-'}
+          else
+            p No history found.

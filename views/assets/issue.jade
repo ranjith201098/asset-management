@@ -1,0 +1,21 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-6.offset-md-3
+      .card
+        .card-header
+          h3 Issue Asset: #{asset.make} #{asset.model} (#{asset.uniqueId})
+        .card-body
+          form(method='POST')
+            .mb-3
+              label.form-label Select Employee
+              select.form-control(name='employeeId', required)
+                each employee in employees
+                  option(value=employee.id)= employee.firstName + ' ' + employee.lastName + ' (' + employee.branch + ')'
+            .mb-3
+              label.form-label Notes (Optional)
+              textarea.form-control(name='notes')
+            .d-grid
+              button.btn.btn-primary(type='submit') Issue Asset
+              a.btn.btn-secondary.mt-2(href='/assets') Cancel

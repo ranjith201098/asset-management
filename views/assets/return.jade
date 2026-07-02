@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-6.offset-md-3
+      .card
+        .card-header
+          h3 Return Asset: #{asset.make} #{asset.model} (#{asset.uniqueId})
+        .card-body
+          p 
+            strong Currently Issued To: 
+            if asset.history && asset.history.length > 0 && asset.history[0].Employee
+              | #{asset.history[0].Employee.firstName} #{asset.history[0].Employee.lastName}
+            else
+              | Unknown Employee
+          
+          form(method='POST')
+            .mb-3
+              label.form-label Reason for Return
+              select.form-control(name='reason', required)
+                option(value='Routine Return') Routine Return
+                option(value='Resignation') Resignation
+                option(value='Repair') Repair
+                option(value='Upgrade') Upgrade
+                option(value='Other') Other
+            .mb-3
+              label.form-label Notes (Optional)
+              textarea.form-control(name='notes')
+            .d-grid
+              button.btn.btn-success(type='submit') Return Asset
+              a.btn.btn-secondary.mt-2(href='/assets') Cancel

@@ -1,0 +1,51 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1 Employees
+    a.btn.btn-primary(href='/employees/add') Add Employee
+
+  .row.mb-3
+    .col-md-3
+      select.form-select#statusFilter
+        option(value='') All Statuses
+        option(value='Active') Active
+        option(value='Inactive') Inactive
+
+  .card
+    .card-body
+      table.table.table-striped.datatable
+        thead
+          tr
+            th ID
+            th First Name
+            th Last Name
+            th Email
+            th Branch
+            th Status
+            th Actions
+        tbody
+          each employee in employees
+            tr
+              td= employee.id
+              td= employee.firstName
+              td= employee.lastName
+              td= employee.email
+              td= employee.branch
+              td
+                if employee.isActive
+                  span.badge.bg-success Active
+                else
+                  span.badge.bg-secondary Inactive
+              td
+                a.btn.btn-sm.btn-info(href='/employees/edit/' + employee.id) Edit
+
+block scripts
+  script.
+    $(document).ready(function() {
+      $('#statusFilter').on('change', function() {
+        if(window.table) {
+          window.table.column(5).search(this.value).draw();
+        }
+      });
+    });

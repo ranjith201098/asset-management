@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+  .row
+    .col-md-6.offset-md-3
+      .card.border-danger
+        .card-header.bg-danger.text-white
+          h3 Scrap Asset: #{asset.make} #{asset.model} (#{asset.uniqueId})
+        .card-body
+          p.text-danger 
+            strong Warning: 
+            | Marking this asset as obsolete will hide it from normal views. This action is intended for assets that are broken beyond repair or no longer in use.
+          
+          form(method='POST')
+            .mb-3
+              label.form-label Reason for Scrapping
+              select.form-control(name='reason', required)
+                option(value='Broken/Unrepairable') Broken/Unrepairable
+                option(value='Obsolete') Obsolete
+                option(value='Lost/Stolen') Lost/Stolen
+                option(value='Other') Other
+            .mb-3
+              label.form-label Notes (Optional)
+              textarea.form-control(name='notes')
+            .d-grid
+              button.btn.btn-danger(type='submit') Scrap Asset
+              a.btn.btn-secondary.mt-2(href='/assets') Cancel
